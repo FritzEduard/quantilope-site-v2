@@ -127,7 +127,7 @@ export const ui = {
     },
     footer: {
       tagline: 'Simulations VR/AR pour la formation professionnelle.',
-      copy: '© 2026 Solutions Quantilope. Québec, Canada.',
+      copy: '© 2026 Solutions Quantilope Inc. Québec, Canada.',
     },
     status: { delivered: 'Terminé', partnership: 'Partenariat', 'in-development': 'En développement' },
     case: {
@@ -263,7 +263,7 @@ export const ui = {
     },
     footer: {
       tagline: 'VR/AR simulations for professional training.',
-      copy: '© 2026 Solutions Quantilope. Quebec, Canada.',
+      copy: '© 2026 Solutions Quantilope Inc. Quebec, Canada.',
     },
     status: { delivered: 'Completed', partnership: 'Partnership', 'in-development': 'In development' },
     case: {
@@ -535,3 +535,65 @@ export const projects = [
     },
   },
 ]
+
+// Pages autonomes : bientôt disponible, maintenance, 404
+export const standalone = {
+  common: {
+    fr: {
+      write: 'Nous écrire',
+      home: 'Retour à l’accueil',
+      portfolio: 'Voir le portfolio',
+      lang: 'Langue',
+      legal: '© 2026 Solutions Quantilope Inc. Québec, Canada.',
+    },
+    en: {
+      write: 'Email us',
+      home: 'Back to home',
+      portfolio: 'View the portfolio',
+      lang: 'Language',
+      legal: '© 2026 Solutions Quantilope Inc. Quebec, Canada.',
+    },
+  },
+  soon: {
+    fr: {
+      title: 'Bientôt disponible',
+      kicker: 'Site en construction',
+      h1: 'Notre nouveau site arrive bientôt.',
+      p: 'Solutions Quantilope conçoit des simulations en réalité virtuelle et augmentée pour la formation professionnelle. Le site est en cours de construction. En attendant, écrivez-nous pour parler de votre projet.',
+    },
+    en: {
+      title: 'Coming soon',
+      kicker: 'Under construction',
+      h1: 'Our new website is coming soon.',
+      p: 'Solutions Quantilope builds virtual and augmented reality simulations for professional training. The site is under construction. In the meantime, write to us to talk about your project.',
+    },
+  },
+  maintenance: {
+    fr: {
+      title: 'Maintenance en cours',
+      kicker: 'Maintenance en cours',
+      h1: 'Nous revenons dans un instant.',
+      p: 'Le site est temporairement indisponible pendant une opération de maintenance. Merci de votre patience. Pour toute question urgente, écrivez-nous.',
+    },
+    en: {
+      title: 'Maintenance in progress',
+      kicker: 'Maintenance in progress',
+      h1: 'We’ll be right back.',
+      p: 'The site is temporarily unavailable while we carry out maintenance. Thank you for your patience. For anything urgent, write to us.',
+    },
+  },
+  notfound: {
+    fr: {
+      title: 'Page introuvable',
+      kicker: 'Erreur 404',
+      h1: 'Cette page est introuvable.',
+      p: 'Le lien est peut-être incorrect, ou la page a été déplacée. Revenez à l’accueil ou consultez le portfolio.',
+    },
+    en: {
+      title: 'Page not found',
+      kicker: 'Error 404',
+      h1: 'This page can’t be found.',
+      p: 'The link may be wrong, or the page may have moved. Go back to the home page or browse the portfolio.',
+    },
+  },
+}

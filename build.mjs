@@ -1,7 +1,7 @@
 // Génère fr/ et en/ à partir de content.mjs. Lancer : node build.mjs
 import { mkdirSync, writeFileSync, rmSync } from 'node:fs'
 import { posix } from 'node:path'
-import { ui, projects, EMAIL, SEGMENT } from './content.mjs'
+import { ui, projects, EMAIL, SEGMENT, standalone } from './content.mjs'
 
 const LANGS = ['fr', 'en']
 const esc = (s) =>
@@ -52,9 +52,9 @@ function shell({ lang, cur, alt, title, description, main }) {
   <title>${esc(title)}</title>
   <meta name="description" content="${esc(description)}">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#160d24">
+  <meta name="theme-color" content="#141417">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Solutions Quantilope">
+  <meta property="og:site_name" content="Solutions Quantilope Inc.">
   <meta property="og:title" content="${esc(title)}">
   <meta property="og:description" content="${esc(description)}">
   <meta property="og:locale" content="${t.locale}">
@@ -72,8 +72,7 @@ function shell({ lang, cur, alt, title, description, main }) {
   <header class="head">
     <div class="wrap head__inner">
       <a class="brand" href="${home}">
-        <img class="brand__logo" src="${rel(cur, 'assets/img/logo.png')}" alt="" width="53" height="56">
-        <span class="brand__name">${esc(t.brand)}</span>
+        <img class="brand__logo" src="${rel(cur, 'assets/img/logo-horizontal.png')}" alt="Solutions Quantilope Inc." width="772" height="241">
       </a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav">${esc(t.menu)}</button>
       <nav class="nav" id="nav" aria-label="${lang === 'fr' ? 'Navigation principale' : 'Main navigation'}">
@@ -89,7 +88,7 @@ ${main}
   <footer class="foot">
     <div class="wrap foot__grid">
       <div class="foot__brand">
-        <img src="${rel(cur, 'assets/img/logo.png')}" alt="Solutions Quantilope" width="113" height="120">
+        <img src="${rel(cur, 'assets/img/logo-principal.png')}" alt="Solutions Quantilope Inc." width="712" height="550">
         <p>${esc(t.footer.tagline)}</p>
       </div>
       <nav aria-label="${lang === 'fr' ? 'Pied de page' : 'Footer'}">
@@ -373,13 +372,137 @@ function caseMain(lang, p) {
   })
 }
 
+const STATUS_CSS = `
+:root{--night:#141417;--orange:#ff5500;--crimson:#ff0066;--magenta:#c800b4;--violet:#8a00e6;--brand:linear-gradient(135deg,var(--orange),var(--crimson) 34%,var(--magenta) 68%,var(--violet))}
+*{box-sizing:border-box;margin:0}
+[hidden]{display:none!important}
+html{background:var(--night);color-scheme:dark}
+body{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;color:#fff;font-family:'Figtree','Segoe UI',system-ui,-apple-system,sans-serif;font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;background:radial-gradient(52rem 28rem at 92% -8%,rgba(138,0,230,.38),transparent 62%),radial-gradient(44rem 24rem at -6% 108%,rgba(255,85,0,.26),transparent 62%),var(--night)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.top{height:4px;background:var(--brand)}
+.bar{width:min(100% - 2.5rem,1120px);margin:0 auto;padding-top:1.25rem;display:flex;justify-content:flex-end}
+.lang{display:none;gap:.15rem}
+.js .lang{display:inline-flex}
+.lang button{font:700 .85rem 'Figtree','Segoe UI',system-ui,sans-serif;background:transparent;color:rgba(255,255,255,.72);border:0;border-radius:4px;padding:.3rem .6rem;cursor:pointer}
+.lang button[aria-pressed=true]{background:#fff;color:var(--night)}
+.stage{flex:1;width:min(100% - 2.5rem,1120px);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(2rem,6vw,5rem);align-items:center;padding-block:clamp(2rem,6vw,4rem)}
+html:not(.js) .copy>[data-pane]+[data-pane]{margin-top:3rem;padding-top:3rem;border-top:1px solid rgba(255,255,255,.16)}
+.kicker{font-weight:700;font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--orange)}
+.rule{display:block;width:3.5rem;height:4px;border-radius:2px;background:var(--brand);margin-bottom:1.5rem}
+.big{font-family:'Sora','Segoe UI',system-ui,sans-serif;font-weight:700;font-size:clamp(4.5rem,13vw,9rem);line-height:.95;letter-spacing:-.05em;background:var(--brand);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:1rem}
+h1{font-family:'Sora','Segoe UI',system-ui,sans-serif;font-weight:700;letter-spacing:-.03em;line-height:1.06;font-size:clamp(2.2rem,5vw,3.9rem);margin-top:1rem;text-wrap:balance}
+.lede{margin-top:1.25rem;max-width:46ch;color:rgba(255,255,255,.8);font-size:1.12rem}
+.progress{margin-top:1.75rem;height:4px;max-width:20rem;border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+.progress span{display:block;height:100%;width:38%;border-radius:2px;background:var(--brand);animation:slide 1.8s ease-in-out infinite}
+@keyframes slide{from{transform:translateX(-100%)}to{transform:translateX(265%)}}
+.actions{margin-top:2rem;display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem}
+.btn{display:inline-flex;padding:.95rem 1.5rem;border-radius:6px;background:var(--orange);color:var(--night);font-weight:700;transition:background .2s}
+.btn:hover{background:#ff7a3d}
+.link{font-weight:600;border-bottom:2px solid var(--orange);padding-bottom:2px}
+.mark{display:flex;justify-content:center}
+.mark img{width:min(100%,26rem);height:auto;filter:drop-shadow(0 0 70px rgba(138,0,230,.35))}
+.legal{width:min(100% - 2.5rem,1120px);margin:0 auto;padding-block:1.25rem 1.75rem;border-top:1px solid rgba(255,255,255,.16);font-size:.85rem;color:rgba(255,255,255,.6)}
+@media(max-width:820px){.stage{grid-template-columns:1fr}.mark{order:-1}.mark img{width:min(68%,15rem)}}
+@media(prefers-reduced-motion:reduce){.progress span{animation:none}}
+`.trim()
+
+// Page autonome (CSS intégré, FR/EN). `abs` : chemins depuis la racine, pour la 404 servie à n'importe quelle adresse.
+function statusPage(kind, { abs = false } = {}) {
+  const c = standalone[kind]
+  const p = (path) => (abs ? '/' : '') + path
+  const titles = Object.fromEntries(LANGS.map((l) => [l, `${c[l].title} | Solutions Quantilope Inc.`]))
+
+  const pane = (lang) => {
+    const k = standalone.common[lang]
+    const t = c[lang]
+    const actions =
+      kind === 'notfound'
+        ? `<a class="btn" href="/${lang}/">${esc(k.home)}</a><a class="link" href="/${lang}/#work">${esc(k.portfolio)}</a>`
+        : `<a class="btn" href="${mailto(lang)}">${esc(k.write)}</a>${kind === 'soon' ? `<a class="link" href="mailto:${EMAIL}">${EMAIL}</a>` : ''}`
+    return `
+        <div data-pane="${lang}" lang="${lang}">
+          ${kind === 'soon' ? '<span class="rule" aria-hidden="true"></span>' : ''}${kind === 'notfound' ? '<p class="big" aria-hidden="true">404</p>' : ''}
+          <p class="kicker">${esc(t.kicker)}</p>
+          <h1>${esc(t.h1)}</h1>
+          <p class="lede">${esc(t.p)}</p>
+          ${kind === 'maintenance' ? '<div class="progress" aria-hidden="true"><span></span></div>' : ''}
+          <div class="actions">${actions}</div>
+        </div>`
+  }
+
+  return `<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>${esc(titles.fr)}</title>
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#141417">
+  <link rel="icon" type="image/png" href="${p('assets/img/favicon.png')}">
+  <link rel="apple-touch-icon" href="${p('assets/img/apple-touch-icon.png')}">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="${FONTS}">
+  <style>${STATUS_CSS}</style>
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+  <div class="top" aria-hidden="true"></div>
+  <header class="bar">
+    <div class="lang" role="group" aria-label="Langue / Language">
+      <button type="button" data-set="fr" lang="fr">FR</button>
+      <button type="button" data-set="en" lang="en">EN</button>
+    </div>
+  </header>
+  <main class="stage">
+    <div class="copy">${LANGS.map(pane).join('')}
+    </div>
+    <div class="mark">
+      <img src="${p('assets/img/logo-principal.png')}" alt="Solutions Quantilope Inc." width="712" height="550">
+    </div>
+  </main>
+  <footer class="legal">
+    ${LANGS.map((l) => `<p data-pane="${l}" lang="${l}">${esc(standalone.common[l].legal)}</p>`).join('\n    ')}
+  </footer>
+  <script>
+    (function () {
+      var titles = ${JSON.stringify(titles)}
+      var d = document.documentElement
+      var lang = null
+      try { lang = localStorage.getItem('sq_lang') } catch (e) {}
+      var m = location.pathname.match(/^\\/(fr|en)(\\/|$)/)
+      if (m) lang = m[1]
+      if (lang !== 'fr' && lang !== 'en') lang = /^en/i.test(navigator.language || '') ? 'en' : 'fr'
+      function show(l) {
+        d.lang = l
+        document.title = titles[l]
+        document.querySelectorAll('[data-pane]').forEach(function (el) { el.hidden = el.getAttribute('data-pane') !== l })
+        document.querySelectorAll('[data-set]').forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-set') === l)) })
+      }
+      document.querySelectorAll('[data-set]').forEach(function (b) {
+        b.addEventListener('click', function () {
+          var l = b.getAttribute('data-set')
+          try { localStorage.setItem('sq_lang', l) } catch (e) {}
+          show(l)
+        })
+      })
+      show(lang)
+    })()
+  </script>
+</body>
+</html>
+`
+}
+
 const rootIndex = `<!doctype html>
 <html lang="fr">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Solutions Quantilope</title>
-  <meta name="color-scheme" content="light">
+  <meta name="color-scheme" content="dark">
   <link rel="icon" type="image/png" href="assets/img/favicon.png">
   <noscript><meta http-equiv="refresh" content="0;url=fr/index.html"></noscript>
   <script>
@@ -391,7 +514,7 @@ const rootIndex = `<!doctype html>
     })()
   </script>
 </head>
-<body style="font-family:system-ui,sans-serif;background:#fff;color:#120d1a;padding:2rem">
+<body style="font-family:system-ui,sans-serif;background:#141417;color:#fff;padding:2rem">
   <p><a href="fr/index.html">Français</a> · <a href="en/index.html">English</a></p>
 </body>
 </html>
@@ -405,7 +528,10 @@ const write = (path, html) => {
 }
 
 write('index.html', rootIndex)
-let count = 1
+write('coming-soon.html', statusPage('soon'))
+write('maintenance.html', statusPage('maintenance'))
+write('404.html', statusPage('notfound', { abs: true }))
+let count = 4
 for (const lang of LANGS) {
   write(homePath(lang), homeMain(lang))
   count++
