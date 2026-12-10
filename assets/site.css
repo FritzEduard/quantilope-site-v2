@@ -778,41 +778,6 @@ a.row:hover .row__arrow {
   margin-top: 0.6rem;
 }
 
-/* ---------- Fiche technique ---------- */
-
-.spec {
-  border-top: 1px solid var(--ink);
-}
-
-.spec__row {
-  display: grid;
-  grid-template-columns: minmax(0, 14rem) 1fr;
-  gap: 2rem;
-  padding-block: 1.5rem;
-  border-bottom: 1px solid var(--line);
-}
-
-.spec dt {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.14em;
-  color: var(--violet-deep);
-  padding-top: 0.4rem;
-}
-
-.spec ul {
-  columns: 2;
-  column-gap: 2.5rem;
-}
-
-.spec li {
-  break-inside: avoid;
-  padding-block: 0.2rem;
-  font-size: 1.12rem;
-  color: var(--ink);
-}
-
 /* ---------- À propos ---------- */
 
 .about {
@@ -1202,11 +1167,6 @@ a.row:hover .row__arrow {
     display: none;
   }
 
-  .spec__row {
-    grid-template-columns: 1fr;
-    gap: 0.5rem;
-  }
-
   .about__specs {
     grid-template-columns: 1fr;
   }
@@ -1224,10 +1184,6 @@ a.row:hover .row__arrow {
 @media (max-width: 560px) {
   .brand__name {
     font-size: 0.95rem;
-  }
-
-  .spec ul {
-    columns: 1;
   }
 
   .hero__cta .btn {

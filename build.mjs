@@ -187,16 +187,6 @@ function homeMain(lang) {
     )
     .join('')
 
-  const groups = h.expertise.groups
-    .map(
-      (g) => `
-          <div class="spec__row">
-            <dt>${esc(g.k)}</dt>
-            <dd><ul>${g.v.map((v) => `<li>${esc(v)}</li>`).join('')}</ul></dd>
-          </div>`
-    )
-    .join('')
-
   const head = (id, eyebrow, h2, sub) => `
         <header class="sec-head">
           <p class="kicker">${esc(eyebrow)}</p>
@@ -264,13 +254,6 @@ function homeMain(lang) {
       <div class="wrap">${head('method', h.method.eyebrow, esc(h.method.h2), h.method.sub)}
         <ol class="steps">${steps}
         </ol>
-      </div>
-    </section>
-
-    <section class="sec" id="expertise">
-      <div class="wrap">${head('expertise', h.expertise.eyebrow, esc(h.expertise.h2), h.expertise.sub)}
-        <dl class="spec">${groups}
-        </dl>
       </div>
     </section>
 

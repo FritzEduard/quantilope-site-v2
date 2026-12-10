@@ -1,7 +1,7 @@
 // Textes du site, en français et en anglais.
 
 export const EMAIL = 'frederic.gaba@gmail.com'
-export const SEGMENT = { fr: 'realisations', en: 'work' }
+export const SEGMENT = { fr: 'portfolio', en: 'portfolio' }
 
 export const ui = {
   fr: {
@@ -9,7 +9,7 @@ export const ui = {
     locale: 'fr_CA',
     skip: 'Aller au contenu',
     brand: 'Solutions Quantilope',
-    nav: { services: 'Services', work: 'Réalisations', method: 'Méthode', about: 'À propos' },
+    nav: { services: 'Services', work: 'Portfolio', method: 'Méthode', about: 'À propos' },
     cta: 'Prendre rendez-vous',
     menu: 'Menu',
     langLabel: 'Langue',
@@ -21,20 +21,20 @@ export const ui = {
     home: {
       title: 'Solutions Quantilope | Simulations VR/AR pour la formation professionnelle',
       description:
-        'Studio québécois de simulations en réalité virtuelle et augmentée pour former les équipes de la santé, de la sécurité publique, de la défense et de la maintenance technique.',
+        'Simulations en réalité virtuelle et augmentée pour former les équipes de la santé, de la sécurité publique, de la défense et de la maintenance technique. Basé au Québec.',
       hero: {
         kicker: 'Formation immersive VR / AR',
         h1: ['Entraînez vos équipes aux situations qu’elles ', 'ne peuvent pas rater', '.'],
         lede:
           'Nous concevons des simulations en réalité virtuelle et augmentée pour les métiers où une erreur a des conséquences graves : santé, sécurité publique, défense et maintenance technique.',
-        cta2: 'Voir nos réalisations',
+        cta2: 'Voir le portfolio',
         sectors: ['Santé', 'Sécurité publique', 'Défense', 'Maintenance technique'],
         captionTag: 'Projet',
         captionTitle: 'Simulateur de maintenance Panther',
         captionOwner: 'Marine nationale',
       },
       proof: {
-        label: 'Projets menés pour ou avec',
+        label: 'Projets auxquels j’ai participé',
         names: ['Marine nationale', 'Octapharma', 'Aemulus-XR', 'Ownlabs'],
       },
       why: {
@@ -59,7 +59,7 @@ export const ui = {
         eyebrow: 'Services',
         h2: 'Ce que nous construisons',
         sub: 'Des simulations sur mesure, de la capture 3D à l’interaction temps réel sur casque.',
-        example: 'Exemple',
+        example: 'Projet associé',
         items: [
           {
             t: 'Simulateurs de procédures et de maintenance',
@@ -87,9 +87,9 @@ export const ui = {
         ],
       },
       work: {
-        eyebrow: 'Réalisations',
+        eyebrow: 'Portfolio',
         h2: 'Du cockpit à la salle d’urgence.',
-        sub: 'Des projets menés pour ou avec des organisations de la défense, de la santé et de l’éducation.',
+        sub: 'Des projets de formation en réalité virtuelle et augmentée auxquels j’ai participé, pour la défense, la santé et l’éducation.',
         open: 'Voir le projet',
         more: 'Autres projets',
         cols: { project: 'Projet', client: 'Client / porteur', status: 'Statut' },
@@ -105,26 +105,12 @@ export const ui = {
           { t: 'Déploiement', d: 'Installation sur les casques, prise en main par les formateurs, évolutions.' },
         ],
       },
-      expertise: {
-        eyebrow: 'Expertise',
-        h2: 'Fiche technique',
-        sub: 'Les outils que nous maîtrisons, tels qu’ils sont utilisés sur nos projets.',
-        groups: [
-          { k: 'Moteurs temps réel', v: ['Unreal Engine 5 (C++ et Blueprints)', 'Unity (C#)'] },
-          {
-            k: 'Interaction et matériel XR',
-            v: ['OpenXR', 'XR Interaction Toolkit', 'Meta Quest 3', 'Pico 4 Enterprise', 'PCVR'],
-          },
-          { k: 'Contenu 3D', v: ['Photogrammétrie', '3ds Max', 'MetaHuman'] },
-          { k: 'Savoir-faire', v: ['Serious games', 'Simulation temps réel', 'Conception de scénarios pédagogiques'] },
-        ],
-      },
       about: {
         eyebrow: 'À propos',
-        h2: 'Un studio québécois, de la capture 3D au casque.',
+        h2: 'De la capture 3D au casque.',
         p: [
           'Solutions Quantilope conçoit et développe des simulations immersives pour la formation professionnelle, avec une spécialité : les métiers où l’erreur coûte cher.',
-          'Notre fondateur a travaillé sur des projets de formation pour la défense et la santé, a contribué au développement d’Ownlabs, laboratoire scientifique virtuel primé aux Ericsson Innovation Awards 2018, et figure sur la page Team d’Aemulus-XR.',
+          'J’ai travaillé sur des projets de formation pour la défense et la santé, contribué au développement d’Ownlabs, laboratoire scientifique virtuel primé aux Ericsson Innovation Awards 2018, et je figure sur la page Team d’Aemulus-XR.',
         ],
         specs: [
           { k: 'Basé à', v: 'Québec, Canada' },
@@ -143,9 +129,9 @@ export const ui = {
       tagline: 'Simulations VR/AR pour la formation professionnelle.',
       copy: '© 2026 Solutions Quantilope. Québec, Canada.',
     },
-    status: { delivered: 'Livré', partnership: 'Partenariat', 'in-development': 'En développement' },
+    status: { delivered: 'Terminé', partnership: 'Partenariat', 'in-development': 'En développement' },
     case: {
-      crumb: 'Réalisations',
+      crumb: 'Portfolio',
       tech: 'Technologies',
       visit: 'Visiter aemulus-xr.com',
       prev: 'Projet précédent',
@@ -160,7 +146,7 @@ export const ui = {
     locale: 'en_CA',
     skip: 'Skip to content',
     brand: 'Solutions Quantilope',
-    nav: { services: 'Services', work: 'Work', method: 'Method', about: 'About' },
+    nav: { services: 'Services', work: 'Portfolio', method: 'Method', about: 'About' },
     cta: 'Book a meeting',
     menu: 'Menu',
     langLabel: 'Language',
@@ -172,20 +158,20 @@ export const ui = {
     home: {
       title: 'Solutions Quantilope | VR/AR simulations for professional training',
       description:
-        'Quebec-based studio building virtual and augmented reality simulations to train teams in healthcare, public safety, defense and technical maintenance.',
+        'Virtual and augmented reality simulations to train teams in healthcare, public safety, defense and technical maintenance. Based in Quebec.',
       hero: {
         kicker: 'Immersive VR / AR training',
         h1: ['Train your teams for the situations they ', 'can’t afford to get wrong', '.'],
         lede:
           'We build virtual and augmented reality simulations for professions where a mistake carries serious consequences: healthcare, public safety, defense and technical maintenance.',
-        cta2: 'See our work',
+        cta2: 'See the portfolio',
         sectors: ['Healthcare', 'Public safety', 'Defense', 'Technical maintenance'],
         captionTag: 'Project',
         captionTitle: 'Panther Maintenance Simulator',
         captionOwner: 'French Navy',
       },
       proof: {
-        label: 'Projects delivered for or with',
+        label: 'Projects I took part in',
         names: ['French Navy', 'Octapharma', 'Aemulus-XR', 'Ownlabs'],
       },
       why: {
@@ -210,7 +196,7 @@ export const ui = {
         eyebrow: 'Services',
         h2: 'What we build',
         sub: 'Tailor-made simulations, from 3D capture to real-time interaction on headset.',
-        example: 'Example',
+        example: 'Related project',
         items: [
           {
             t: 'Procedure and maintenance simulators',
@@ -238,9 +224,9 @@ export const ui = {
         ],
       },
       work: {
-        eyebrow: 'Work',
+        eyebrow: 'Portfolio',
         h2: 'From the cockpit to the emergency room.',
-        sub: 'Projects carried out for or with defense, healthcare and education organizations.',
+        sub: 'VR and AR training projects I took part in, for defense, healthcare and education.',
         open: 'View the project',
         more: 'More projects',
         cols: { project: 'Project', client: 'Client / owner', status: 'Status' },
@@ -256,26 +242,12 @@ export const ui = {
           { t: 'Deployment', d: 'Installation on headsets, trainer onboarding, updates.' },
         ],
       },
-      expertise: {
-        eyebrow: 'Expertise',
-        h2: 'Technical sheet',
-        sub: 'The tools we master, as used on our projects.',
-        groups: [
-          { k: 'Real-time engines', v: ['Unreal Engine 5 (C++ and Blueprints)', 'Unity (C#)'] },
-          {
-            k: 'XR interaction and hardware',
-            v: ['OpenXR', 'XR Interaction Toolkit', 'Meta Quest 3', 'Pico 4 Enterprise', 'PCVR'],
-          },
-          { k: '3D content', v: ['Photogrammetry', '3ds Max', 'MetaHuman'] },
-          { k: 'Know-how', v: ['Serious games', 'Real-time simulation', 'Instructional scenario design'] },
-        ],
-      },
       about: {
         eyebrow: 'About',
-        h2: 'A Quebec studio, from 3D capture to headset.',
+        h2: 'From 3D capture to headset.',
         p: [
           'Solutions Quantilope designs and builds immersive simulations for professional training, with one specialty: professions where mistakes are expensive.',
-          'Our founder has worked on training projects for defense and healthcare, contributed to the development of Ownlabs, a virtual science lab honored at the 2018 Ericsson Innovation Awards, and is listed on the Aemulus-XR Team page.',
+          'I have worked on training projects for defense and healthcare, contributed to the development of Ownlabs, a virtual science lab honored at the 2018 Ericsson Innovation Awards, and I am listed on the Aemulus-XR Team page.',
         ],
         specs: [
           { k: 'Based in', v: 'Quebec, Canada' },
@@ -293,9 +265,9 @@ export const ui = {
       tagline: 'VR/AR simulations for professional training.',
       copy: '© 2026 Solutions Quantilope. Quebec, Canada.',
     },
-    status: { delivered: 'Delivered', partnership: 'Partnership', 'in-development': 'In development' },
+    status: { delivered: 'Completed', partnership: 'Partnership', 'in-development': 'In development' },
     case: {
-      crumb: 'Work',
+      crumb: 'Portfolio',
       tech: 'Technologies',
       visit: 'Visit aemulus-xr.com',
       prev: 'Previous project',
@@ -332,6 +304,10 @@ export const projects = [
           k: 'Le projet',
           t: 'Un simulateur VR qui reproduit l’hélicoptère à l’identique grâce à la photogrammétrie. L’élève affronte plusieurs scénarios de pannes qu’il doit diagnostiquer, puis réparer en suivant la procédure de maintenance adéquate.',
         },
+        {
+          k: 'Ma contribution',
+          t: 'J’ai participé au développement de ce simulateur.',
+        },
       ],
       stack: ['PCVR', 'Pico 4 Enterprise', 'Unity', 'C#', 'OpenXR', 'XR Interaction Toolkit', '3ds Max', 'Photogrammétrie'],
     },
@@ -354,6 +330,10 @@ export const projects = [
         {
           k: 'The project',
           t: 'A VR simulator that reproduces the helicopter faithfully through photogrammetry. Trainees face several failure scenarios that they must diagnose, then repair by following the correct maintenance procedure.',
+        },
+        {
+          k: 'My contribution',
+          t: 'I took part in the development of this simulator.',
         },
       ],
       stack: ['PCVR', 'Pico 4 Enterprise', 'Unity', 'C#', 'OpenXR', 'XR Interaction Toolkit', '3ds Max', 'Photogrammetry'],
@@ -385,6 +365,10 @@ export const projects = [
           k: 'Le projet',
           t: 'À partir de nouveaux processus de diagnostic d’urgence conçus avec des Key Opinion Leaders (leaders d’opinion médicaux), des serious games en VR forment les services d’urgence à ces processus et travaillent la relation médecin-patient.',
         },
+        {
+          k: 'Ma contribution',
+          t: 'J’ai participé au développement de ce projet.',
+        },
       ],
       stack: [],
     },
@@ -407,6 +391,10 @@ export const projects = [
         {
           k: 'The project',
           t: 'Based on new emergency diagnostic processes designed with Key Opinion Leaders, VR serious games train emergency departments on these processes and work on the doctor-patient relationship.',
+        },
+        {
+          k: 'My contribution',
+          t: 'I took part in the development of this project.',
         },
       ],
       stack: [],
@@ -433,8 +421,8 @@ export const projects = [
           t: 'Ownlabs est un laboratoire scientifique virtuel (physique, chimie, biologie) créé en 2017 par Abdou Khadre Diop et une équipe d’étudiants. Il vise à pallier le manque de laboratoires physiques dans les écoles sénégalaises, avec un simple smartphone et un casque VR d’entrée de gamme.',
         },
         {
-          k: 'Notre contribution',
-          t: 'Le fondateur de Solutions Quantilope a participé au développement technique du produit.',
+          k: 'Ma contribution',
+          t: 'J’ai participé au développement technique du produit.',
         },
         {
           k: 'Distinctions',
@@ -459,8 +447,8 @@ export const projects = [
           t: 'Ownlabs is a virtual science lab (physics, chemistry, biology) created in 2017 by Abdou Khadre Diop and a team of students. It aims to fill the gap left by the lack of physical labs in Senegalese schools, using just a smartphone and a low-cost VR headset.',
         },
         {
-          k: 'Our contribution',
-          t: 'The founder of Solutions Quantilope took part in the product’s technical development.',
+          k: 'My contribution',
+          t: 'I took part in the product’s technical development.',
         },
         {
           k: 'Recognition',
@@ -496,8 +484,8 @@ export const projects = [
           t: 'Selon Aemulus-XR : formation médicale militaire (TCCC : Tactical Combat Casualty Care, paliers 1 à 4), formation médicale des forces de l’ordre (TECC-LEO), services médicaux d’urgence civils (EMS), examens cliniques structurés objectifs (OSCE) et téléconsultation.',
         },
         {
-          k: 'Notre rôle',
-          t: 'Aemulus-XR reste le porteur du produit. Le fondateur de Solutions Quantilope figure sur la page Team d’Aemulus-XR comme ingénieur logiciel, avec une solide expérience en développement de jeux vidéo et en technologies immersives, aux côtés des cofondateurs Sam Gebhardt et Paul Bernal, de James King et de Walter Engle (Chief Medical Officer).',
+          k: 'Mon rôle',
+          t: 'Aemulus-XR reste le porteur du produit. Je figure sur la page Team d’Aemulus-XR comme ingénieur logiciel, avec une solide expérience en développement de jeux vidéo et en technologies immersives, aux côtés des cofondateurs Sam Gebhardt et Paul Bernal, de James King et de Walter Engle (Chief Medical Officer).',
         },
       ],
       stack: ['Unreal Engine', 'MetaHuman', 'Meta Quest 3', 'Instructeur IA'],
@@ -522,8 +510,8 @@ export const projects = [
           t: 'According to Aemulus-XR: military medical training (TCCC: Tactical Combat Casualty Care, tiers 1 to 4), law-enforcement medical training (TECC-LEO), civilian emergency medical services (EMS), Objective Structured Clinical Examinations (OSCE) and telehealth.',
         },
         {
-          k: 'Our role',
-          t: 'Aemulus-XR remains the owner of the product. The founder of Solutions Quantilope is listed on the Aemulus-XR Team page as a software engineer with a strong background in video game development and immersive technologies, alongside co-founders Sam Gebhardt and Paul Bernal, James King and Walter Engle (Chief Medical Officer).',
+          k: 'My role',
+          t: 'Aemulus-XR remains the owner of the product. I am listed on the Aemulus-XR Team page as a software engineer with a strong background in video game development and immersive technologies, alongside co-founders Sam Gebhardt and Paul Bernal, James King and Walter Engle (Chief Medical Officer).',
         },
       ],
       stack: ['Unreal Engine', 'MetaHuman', 'Meta Quest 3', 'AI instructor'],
@@ -537,12 +525,12 @@ export const projects = [
     image: null,
     fr: {
       title: 'VRPatients',
-      tagline: 'Produit propriétaire en développement, première version. Nous faisons partie des deux premiers développeurs.',
+      tagline: 'Produit propriétaire en développement, première version. Je suis l’un des deux premiers développeurs.',
       owner: 'Produit propriétaire',
     },
     en: {
       title: 'VRPatients',
-      tagline: 'In-house product in development, first version. We are among the first two developers.',
+      tagline: 'In-house product in development, first version. I am one of the first two developers.',
       owner: 'In-house product',
     },
   },
