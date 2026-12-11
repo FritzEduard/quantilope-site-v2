@@ -1,0 +1,16 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "solutions-quantilope",
+  "workers_dev": false,
+  "compatibility_date": "2026-12-08",
+  "observability": {
+    "enabled": true
+  },
+  "assets": {
+    "directory": "."
+  },
+  "routes": [
+    { "pattern": "quantilopevr.ca", "custom_domain": true },
+    { "pattern": "www.quantilopevr.ca", "custom_domain": true }
+  ]
+}

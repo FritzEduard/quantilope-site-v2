@@ -5,6 +5,11 @@
   "type": "module",
   "description": "Site de vente de Solutions Quantilope (statique, bilingue FR/EN)",
   "scripts": {
-    "build": "node build.mjs"
+    "build": "node build.mjs",
+    "deploy": "wrangler deploy",
+    "preview": "wrangler dev"
+  },
+  "devDependencies": {
+    "wrangler": "^4.173.1"
   }
 }
