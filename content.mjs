@@ -1,6 +1,6 @@
 // Textes du site, en français et en anglais.
 
-export const EMAIL = 'frederic.gaba@gmail.com'
+export const EMAIL = 'contact@quantilopevr.ca'
 export const SEGMENT = { fr: 'portfolio', en: 'portfolio' }
 
 export const ui = {
