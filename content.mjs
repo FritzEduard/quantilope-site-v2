@@ -557,15 +557,15 @@ export const standalone = {
   soon: {
     fr: {
       title: 'Bientôt disponible',
-      kicker: 'Site en construction',
-      h1: 'Notre nouveau site arrive bientôt.',
-      p: 'Solutions Quantilope conçoit des simulations en réalité virtuelle et augmentée pour la formation professionnelle. Le site est en cours de construction. En attendant, écrivez-nous pour parler de votre projet.',
+      kicker: 'Bientôt disponible',
+      h1: 'Entraînez-vous pour vrai, sans les vrais risques.',
+      p: 'Solutions Quantilope est un studio québécois d’applications en réalité virtuelle et augmentée. Nous créons des simulations immersives pour la formation en santé, en sécurité publique, en défense et en maintenance technique. Notre nouveau site arrive bientôt.',
     },
     en: {
       title: 'Coming soon',
-      kicker: 'Under construction',
-      h1: 'Our new website is coming soon.',
-      p: 'Solutions Quantilope builds virtual and augmented reality simulations for professional training. The site is under construction. In the meantime, write to us to talk about your project.',
+      kicker: 'Coming soon',
+      h1: 'Train for real, without the real risks.',
+      p: 'Solutions Quantilope is a Quebec studio building virtual and augmented reality applications. We create immersive training simulations for healthcare, public safety, defense and technical maintenance. Our new website is on its way.',
     },
   },
   maintenance: {
